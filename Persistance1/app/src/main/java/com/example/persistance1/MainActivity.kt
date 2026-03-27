@@ -21,11 +21,14 @@ class MainActivity : AppCompatActivity() {
         tvCounter = findViewById(R.id.tvCounter)
         btnIncrease = findViewById(R.id.btnIncrease)
 
-        tvCounter.text = viewModel.counter.toString()
+        viewModel.counter.observe(this) { value ->
+            tvCounter.text = value.toString()
+        }
 
         btnIncrease.setOnClickListener {
-            viewModel.counter++
-            tvCounter.text = viewModel.counter.toString()
+            viewModel.increase()
         }
     }
 }
+
+
